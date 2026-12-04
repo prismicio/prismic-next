@@ -59,14 +59,14 @@
 		"lz-string": "^1.5.0"
 	},
 	"devDependencies": {
-		"@playwright/test": "^1.65.0",
+		"@playwright/test": "^1.65.1",
 		"@prismicio/client": "^7.23.1",
 		"@types/node": "^26.6.11",
 		"@types/react": "^19.3.3",
 		"next": "16.4.6",
 		"oxfmt": "^0.81.0",
 		"oxlint": "^1.96.0",
-		"playwright": "^1.65.0",
+		"playwright": "^1.65.1",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
 		"tsdown": "^0.23.7",
