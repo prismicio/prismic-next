@@ -38,8 +38,7 @@ export const PrismicPreviewClient: FC<PrismicPreviewClientProps> = (props) => {
 		const cookie = decodeURIComponent(getPrismicPreviewCookie(window.document.cookie) ?? "")
 		// A raw ref, or the toolbar's JSON cookie with a preview for this repository.
 		const hasActiveCookie =
-			cookie !== "" &&
-			(!cookie.startsWith("{") || cookie.includes(`"${repositoryName}.prismic.io"`))
+			cookie !== "" && (!cookie.startsWith("{") || cookie.includes(`"${repositoryName}.`))
 
 		// Start previews that did not go through `updatePreviewURL`, like
 		// share links, and restart after a preview ended in another tab.
