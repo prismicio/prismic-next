@@ -77,6 +77,9 @@
 		"next": "^15 || ^16",
 		"react": "^18 || ^19"
 	},
+	"overrides": {
+		"@prismicio/client": "$@prismicio/client"
+	},
 	"engines": {
 		"node": ">=22"
 	}
