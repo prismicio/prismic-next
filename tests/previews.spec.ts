@@ -285,11 +285,20 @@ for (const [suffix, starts] of [
 		await page
 			.context()
 			.addCookies([{ name: cookie.preview, value, domain: "localhost", path: "/" }])
-		const previewStarted = page.waitForRequest("**/api/preview", { timeout: 5000 }).then(
-			() => true,
-			() => false,
-		)
-		await appPage.goToDocument(pageDoc)
-		expect(await previewStarted).toBe(starts)
+		if (starts) {
+			const previewRequest = page.waitForRequest("**/api/preview")
+			await appPage.goToDocument(pageDoc)
+			await previewRequest
+		} else {
+			const previewRequests: string[] = []
+			page.on("request", (request) => {
+				if (new URL(request.url()).pathname === "/api/preview") previewRequests.push(request.url())
+			})
+			await appPage.goToDocument(pageDoc)
+			// The preview starts in an effect, so wait for hydration before checking.
+			await expect(appPage.payload).toBeVisible()
+			await page.waitForLoadState("networkidle")
+			expect(previewRequests).toEqual([])
+		}
 	})
 }
