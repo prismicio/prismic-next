@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.1.0](https://github.com/prismicio/prismic-next/compare/v3.0.0...v3.1.0) (2026-12-17)
+
+
+### Features
+
+* add a host prop to PrismicPreview ([#205](https://github.com/prismicio/prismic-next/issues/205)) ([5b6ba23](https://github.com/prismicio/prismic-next/commit/5b6ba230e45f73f12935c88b4e74ef0171bf6c4a))
+
+
+### Bug Fixes
+
+* recognize preview cookies for repositories on any Prismic host ([#204](https://github.com/prismicio/prismic-next/issues/204)) ([cc46b76](https://github.com/prismicio/prismic-next/commit/cc46b763393b5337d2857f473b97232a28ad50be))
+
 ## [3.0.0](https://github.com/prismicio/prismic-next/compare/v2.4.0...v3.0.0) (2026-11-06)
 
 
