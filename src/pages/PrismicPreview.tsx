@@ -73,7 +73,7 @@ export const PrismicPreview: FC<PrismicPreviewProps> = (props) => {
 		// path to prevent infinite refrehes.
 		if (
 			window.location.href.startsWith(window.location.origin + router.basePath) &&
-			getPreviewCookieRepositoryName() === repositoryName &&
+			hasPreviewCookie(repositoryName) &&
 			!router.isPreview
 		) {
 			start()
@@ -139,11 +139,11 @@ export const PrismicPreview: FC<PrismicPreviewProps> = (props) => {
 	)
 }
 
-function getPreviewCookieRepositoryName() {
+function hasPreviewCookie(repositoryName: string) {
 	const cookie = window.document.cookie
 		.split("; ")
 		.find((row) => row.startsWith(`${prismicCookie.preview}=`))
 		?.split("=")[1]
 
-	return (decodeURIComponent(cookie ?? "").match(/"([^"]+)\.prismic\.io"/) || [])[1]
+	return decodeURIComponent(cookie ?? "").includes(`"${repositoryName}.`)
 }
