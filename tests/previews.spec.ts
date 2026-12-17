@@ -12,6 +12,16 @@ test("adds the Prismic toolbar script", async ({ appPage, pageDoc, repo }) => {
 	expect(await appPage.getToolbarScriptParam("v")).toBe("5")
 })
 
+test("adds the Prismic toolbar script for another Prismic host", async ({
+	appPage,
+	page,
+	repo,
+}) => {
+	await page.goto("/with-host")
+	await expect(appPage.toolbarScript).toHaveCount(1)
+	expect(await appPage.getToolbarScriptParam("repo")).toBe(`${repo.domain}.wroom.io`)
+})
+
 test("stores the preview session and clears it on exit", async ({
 	appPage,
 	page,

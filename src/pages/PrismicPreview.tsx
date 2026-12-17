@@ -13,6 +13,12 @@ export type PrismicPreviewProps = {
 	repositoryName: string
 
 	/**
+	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"` (default:
+	 * `"prismic.io"`).
+	 */
+	host?: string
+
+	/**
 	 * The URL of your app's Prismic preview endpoint (default: `/api/preview`). This URL will be
 	 * fetched on preview update events.
 	 */
@@ -39,6 +45,7 @@ export type PrismicPreviewProps = {
 export const PrismicPreview: FC<PrismicPreviewProps> = (props) => {
 	const {
 		repositoryName,
+		host,
 		updatePreviewURL = "/api/preview",
 		exitPreviewURL = "/api/exit-preview",
 		children,
@@ -46,7 +53,7 @@ export const PrismicPreview: FC<PrismicPreviewProps> = (props) => {
 
 	const router = useRouter()
 
-	const toolbarSrc = getToolbarSrc(repositoryName, { version: 5 })
+	const toolbarSrc = getToolbarSrc(repositoryName, { version: 5, host })
 
 	useEffect(() => {
 		const controller = new AbortController()

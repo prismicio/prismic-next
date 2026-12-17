@@ -16,6 +16,12 @@ export type PrismicPreviewProps = {
 	repositoryName: string
 
 	/**
+	 * The host of the Prismic platform the repository lives on, such as `"eu.prismic.io"` (default:
+	 * `"prismic.io"`).
+	 */
+	host?: string
+
+	/**
 	 * The URL of your app's Prismic preview endpoint (default: `/api/preview`). This URL will be
 	 * fetched on preview update events.
 	 */
@@ -40,14 +46,14 @@ export type PrismicPreviewProps = {
  * rendered on every page.
  */
 export const PrismicPreview: FC<PrismicPreviewProps> = async (props) => {
-	const { repositoryName, children, ...otherProps } = props
+	const { repositoryName, host, children, ...otherProps } = props
 
 	// Need this to avoid the following Next.js build-time error:
 	// You're importing a component that needs next/headers. That only works
 	// in a Server Component which is not supported in the pages/ directory.
 	const { draftMode } = await import("next/headers")
 
-	const toolbarSrc = getToolbarSrc(repositoryName, { version: 5 })
+	const toolbarSrc = getToolbarSrc(repositoryName, { version: 5, host })
 	const isDraftMode = (await draftMode()).isEnabled
 
 	return (
