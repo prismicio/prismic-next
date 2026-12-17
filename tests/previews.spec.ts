@@ -266,3 +266,39 @@ test("reads any preview ref but ignores the toolbar's inactive cookie", async ({
 	await page.reload()
 	await expect(previewRef).toBeEmpty()
 })
+
+for (const [suffix, starts] of [
+	[".prismic.io", true],
+	[".eu.prismic.io", true],
+	[".wroom.io", true],
+	[".wroom.test", true],
+	["-other.prismic.io", false],
+] as const) {
+	test(`${starts ? "starts" : "skips"} a preview from the toolbar's cookie keyed by "<repo>${suffix}"`, async ({
+		appPage,
+		page,
+		repo,
+		pageDoc,
+	}) => {
+		await page.route("**/prismic.js?*", (route) => route.abort())
+		const value = encodeURIComponent(JSON.stringify({ [repo.domain + suffix]: { preview: "ref" } }))
+		await page
+			.context()
+			.addCookies([{ name: cookie.preview, value, domain: "localhost", path: "/" }])
+		if (starts) {
+			const previewRequest = page.waitForRequest("**/api/preview")
+			await appPage.goToDocument(pageDoc)
+			await previewRequest
+		} else {
+			const previewRequests: string[] = []
+			page.on("request", (request) => {
+				if (new URL(request.url()).pathname === "/api/preview") previewRequests.push(request.url())
+			})
+			await appPage.goToDocument(pageDoc)
+			// The preview starts in an effect, so wait for hydration before checking.
+			await expect(appPage.payload).toBeVisible()
+			await page.waitForLoadState("networkidle")
+			expect(previewRequests).toEqual([])
+		}
+	})
+}
