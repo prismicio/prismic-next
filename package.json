@@ -1,6 +1,6 @@
 {
 	"name": "@prismicio/next",
-	"version": "3.0.0",
+	"version": "3.1.0",
 	"description": "Helpers to integrate Prismic into Next.js apps",
 	"keywords": [
 		"next",
